@@ -319,6 +319,7 @@ error_code_e akinator_definition(bin_tree_s* const bin_tree) {
     node_s** parent = NULL;
     node_s** node   = NULL;
 
+
     while (stack.size > 0) {
 
         parent = node;

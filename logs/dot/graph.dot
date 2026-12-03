@@ -4,6 +4,7 @@ digraph {
 	rank_sep=1.0
 	node0x604000000650 [style=filled; fillcolor="#7daea3" label = "гей"]
 	node0x604000000650 -> node0x604000000690 [color="#a9b665"]
+	node0x604000000650 -> node0x604000001350 [color="#ea6962"]
 	node0x604000000690 [style=filled; fillcolor="#7daea3" label = "ИВТшник"]
 	node0x604000000690 -> node0x604000000710 [color="#a9b665"]
 	node0x604000000690 -> node0x604000000a50 [color="#ea6962"]
@@ -33,4 +34,5 @@ digraph {
 	node0x604000000f50 [style=filled; fillcolor="#7daea3" label = "Леха"]
 	node0x604000001090 [style=filled; fillcolor="#7daea3" label = "пылесос"]
 	node0x6040000011d0 [style=filled; fillcolor="#7daea3" label = "Батыр"]
+	node0x604000001350 [style=filled; fillcolor="#7daea3" label = "неизвестно кто"]
 }

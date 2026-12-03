@@ -11,8 +11,8 @@
 <!-- node0x604000000650 -->
 <g id="node1" class="node">
 <title>node0x604000000650</title>
-<ellipse fill="#7daea3" stroke="black" cx="317.01" cy="-450" rx="27" ry="18"/>
-<text xml:space="preserve" text-anchor="middle" x="317.01" y="-445.8" font-family="Times,serif" font-size="14.00">гей</text>
+<ellipse fill="#7daea3" stroke="black" cx="399.01" cy="-450" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="399.01" y="-445.8" font-family="Times,serif" font-size="14.00">гей</text>
 </g>
 <!-- node0x604000000690 -->
 <g id="node2" class="node">
@@ -23,173 +23,185 @@
 <!-- node0x604000000650&#45;&gt;node0x604000000690 -->
 <g id="edge1" class="edge">
 <title>node0x604000000650&#45;&gt;node0x604000000690</title>
-<path fill="none" stroke="#a9b665" d="M317.01,-431.7C317.01,-424.41 317.01,-415.73 317.01,-407.54"/>
-<polygon fill="#a9b665" stroke="#a9b665" points="320.51,-407.62 317.01,-397.62 313.51,-407.62 320.51,-407.62"/>
+<path fill="none" stroke="#a9b665" d="M382.81,-435.17C371.73,-425.72 356.79,-412.96 343.95,-402"/>
+<polygon fill="#a9b665" stroke="#a9b665" points="346.49,-399.57 336.62,-395.74 341.95,-404.89 346.49,-399.57"/>
+</g>
+<!-- node0x604000001350 -->
+<g id="node3" class="node">
+<title>node0x604000001350</title>
+<ellipse fill="#7daea3" stroke="black" cx="481.01" cy="-378" rx="76.22" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="481.01" y="-373.8" font-family="Times,serif" font-size="14.00">неизвестно кто</text>
+</g>
+<!-- node0x604000000650&#45;&gt;node0x604000001350 -->
+<g id="edge2" class="edge">
+<title>node0x604000000650&#45;&gt;node0x604000001350</title>
+<path fill="none" stroke="#ea6962" d="M415.21,-435.17C425.87,-426.06 440.13,-413.9 452.64,-403.21"/>
+<polygon fill="#ea6962" stroke="#ea6962" points="454.89,-405.9 460.22,-396.75 450.34,-400.58 454.89,-405.9"/>
 </g>
 <!-- node0x604000000710 -->
-<g id="node3" class="node">
+<g id="node4" class="node">
 <title>node0x604000000710</title>
 <ellipse fill="#7daea3" stroke="black" cx="197.01" cy="-306" rx="131.75" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="197.01" y="-301.8" font-family="Times,serif" font-size="14.00">мистер филосовская чекушка</text>
 </g>
 <!-- node0x604000000690&#45;&gt;node0x604000000710 -->
-<g id="edge2" class="edge">
+<g id="edge3" class="edge">
 <title>node0x604000000690&#45;&gt;node0x604000000710</title>
 <path fill="none" stroke="#a9b665" d="M292.43,-362.67C276.23,-353.22 254.67,-340.63 236.13,-329.82"/>
 <polygon fill="#a9b665" stroke="#a9b665" points="237.91,-326.81 227.51,-324.79 234.39,-332.86 237.91,-326.81"/>
 </g>
 <!-- node0x604000000a50 -->
-<g id="node4" class="node">
+<g id="node5" class="node">
 <title>node0x604000000a50</title>
 <ellipse fill="#7daea3" stroke="black" cx="438.01" cy="-306" rx="66.56" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="438.01" y="-301.8" font-family="Times,serif" font-size="14.00">дитя инцеста</text>
 </g>
 <!-- node0x604000000690&#45;&gt;node0x604000000a50 -->
-<g id="edge3" class="edge">
+<g id="edge4" class="edge">
 <title>node0x604000000690&#45;&gt;node0x604000000a50</title>
 <path fill="none" stroke="#ea6962" d="M341.79,-362.67C358.78,-352.83 381.64,-339.61 400.81,-328.52"/>
 <polygon fill="#ea6962" stroke="#ea6962" points="402.52,-331.57 409.42,-323.54 399.01,-325.51 402.52,-331.57"/>
 </g>
 <!-- node0x6040000007d0 -->
-<g id="node5" class="node">
+<g id="node6" class="node">
 <title>node0x6040000007d0</title>
 <ellipse fill="#7daea3" stroke="black" cx="40.01" cy="-234" rx="40.01" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="40.01" y="-229.8" font-family="Times,serif" font-size="14.00">Виталя</text>
 </g>
 <!-- node0x604000000710&#45;&gt;node0x6040000007d0 -->
-<g id="edge4" class="edge">
+<g id="edge5" class="edge">
 <title>node0x604000000710&#45;&gt;node0x6040000007d0</title>
 <path fill="none" stroke="#a9b665" d="M159.8,-288.41C135.16,-277.42 102.92,-263.05 78.1,-251.98"/>
 <polygon fill="#a9b665" stroke="#a9b665" points="79.55,-248.8 69,-247.92 76.7,-255.19 79.55,-248.8"/>
 </g>
 <!-- node0x6040000008d0 -->
-<g id="node6" class="node">
+<g id="node7" class="node">
 <title>node0x6040000008d0</title>
 <ellipse fill="#7daea3" stroke="black" cx="228.01" cy="-234" rx="105.19" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="228.01" y="-229.8" font-family="Times,serif" font-size="14.00">Неудавншийся военком</text>
 </g>
 <!-- node0x604000000710&#45;&gt;node0x6040000008d0 -->
-<g id="edge5" class="edge">
+<g id="edge6" class="edge">
 <title>node0x604000000710&#45;&gt;node0x6040000008d0</title>
 <path fill="none" stroke="#ea6962" d="M204.67,-287.7C208.05,-280.07 212.1,-270.92 215.87,-262.4"/>
 <polygon fill="#ea6962" stroke="#ea6962" points="218.97,-264.05 219.82,-253.49 212.57,-261.21 218.97,-264.05"/>
 </g>
 <!-- node0x604000000b10 -->
-<g id="node9" class="node">
+<g id="node10" class="node">
 <title>node0x604000000b10</title>
 <ellipse fill="#7daea3" stroke="black" cx="436.01" cy="-234" rx="30.35" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="436.01" y="-229.8" font-family="Times,serif" font-size="14.00">	фифт</text>
 </g>
 <!-- node0x604000000a50&#45;&gt;node0x604000000b10 -->
-<g id="edge8" class="edge">
+<g id="edge9" class="edge">
 <title>node0x604000000a50&#45;&gt;node0x604000000b10</title>
 <path fill="none" stroke="#a9b665" d="M437.51,-287.7C437.3,-280.41 437.06,-271.73 436.82,-263.54"/>
 <polygon fill="#a9b665" stroke="#a9b665" points="440.32,-263.51 436.54,-253.62 433.33,-263.71 440.32,-263.51"/>
 </g>
 <!-- node0x604000000bd0 -->
-<g id="node10" class="node">
+<g id="node11" class="node">
 <title>node0x604000000bd0</title>
 <ellipse fill="#7daea3" stroke="black" cx="554.01" cy="-234" rx="44.84" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="554.01" y="-229.8" font-family="Times,serif" font-size="14.00">веселый</text>
 </g>
 <!-- node0x604000000a50&#45;&gt;node0x604000000bd0 -->
-<g id="edge9" class="edge">
+<g id="edge10" class="edge">
 <title>node0x604000000a50&#45;&gt;node0x604000000bd0</title>
 <path fill="none" stroke="#ea6962" d="M464.33,-289.12C480.91,-279.11 502.48,-266.1 520.3,-255.34"/>
 <polygon fill="#ea6962" stroke="#ea6962" points="521.72,-258.57 528.47,-250.41 518.1,-252.58 521.72,-258.57"/>
 </g>
 <!-- node0x604000000950 -->
-<g id="node7" class="node">
+<g id="node8" class="node">
 <title>node0x604000000950</title>
 <ellipse fill="#7daea3" stroke="black" cx="104.01" cy="-162" rx="35.18" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="104.01" y="-157.8" font-family="Times,serif" font-size="14.00">Степа</text>
 </g>
 <!-- node0x6040000008d0&#45;&gt;node0x604000000950 -->
-<g id="edge6" class="edge">
+<g id="edge7" class="edge">
 <title>node0x6040000008d0&#45;&gt;node0x604000000950</title>
 <path fill="none" stroke="#a9b665" d="M198.62,-216.41C180.04,-205.92 156.01,-192.35 136.81,-181.52"/>
 <polygon fill="#a9b665" stroke="#a9b665" points="138.73,-178.59 128.31,-176.72 135.29,-184.68 138.73,-178.59"/>
 </g>
 <!-- node0x6040000009d0 -->
-<g id="node8" class="node">
+<g id="node9" class="node">
 <title>node0x6040000009d0</title>
 <ellipse fill="#7daea3" stroke="black" cx="232.01" cy="-162" rx="49.66" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="232.01" y="-157.8" font-family="Times,serif" font-size="14.00">Тамерлан</text>
 </g>
 <!-- node0x6040000008d0&#45;&gt;node0x6040000009d0 -->
-<g id="edge7" class="edge">
+<g id="edge8" class="edge">
 <title>node0x6040000008d0&#45;&gt;node0x6040000009d0</title>
 <path fill="none" stroke="#ea6962" d="M229,-215.7C229.41,-208.41 229.91,-199.73 230.38,-191.54"/>
 <polygon fill="#ea6962" stroke="#ea6962" points="233.87,-191.8 230.94,-181.62 226.88,-191.4 233.87,-191.8"/>
 </g>
 <!-- node0x604000000c90 -->
-<g id="node11" class="node">
+<g id="node12" class="node">
 <title>node0x604000000c90</title>
 <ellipse fill="#7daea3" stroke="black" cx="392.01" cy="-162" rx="59.32" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="392.01" y="-157.8" font-family="Times,serif" font-size="14.00">шуруповерт</text>
 </g>
 <!-- node0x604000000bd0&#45;&gt;node0x604000000c90 -->
-<g id="edge10" class="edge">
+<g id="edge11" class="edge">
 <title>node0x604000000bd0&#45;&gt;node0x604000000c90</title>
 <path fill="none" stroke="#a9b665" d="M524.29,-220.16C499.43,-209.42 463.61,-193.94 435.51,-181.8"/>
 <polygon fill="#a9b665" stroke="#a9b665" points="437.12,-178.68 426.55,-177.93 434.34,-185.11 437.12,-178.68"/>
 </g>
 <!-- node0x604000000d50 -->
-<g id="node12" class="node">
+<g id="node13" class="node">
 <title>node0x604000000d50</title>
 <ellipse fill="#7daea3" stroke="black" cx="583.01" cy="-162" rx="88.29" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="583.01" y="-157.8" font-family="Times,serif" font-size="14.00">сосет только пыль</text>
 </g>
 <!-- node0x604000000bd0&#45;&gt;node0x604000000d50 -->
-<g id="edge11" class="edge">
+<g id="edge12" class="edge">
 <title>node0x604000000bd0&#45;&gt;node0x604000000d50</title>
 <path fill="none" stroke="#ea6962" d="M561.03,-216.05C564.19,-208.43 568,-199.23 571.55,-190.65"/>
 <polygon fill="#ea6962" stroke="#ea6962" points="574.68,-192.25 575.27,-181.67 568.21,-189.57 574.68,-192.25"/>
 </g>
 <!-- node0x604000000e50 -->
-<g id="node13" class="node">
+<g id="node14" class="node">
 <title>node0x604000000e50</title>
 <ellipse fill="#7daea3" stroke="black" cx="502.01" cy="-90" rx="83.46" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="502.01" y="-85.8" font-family="Times,serif" font-size="14.00">Все таки ИВТшник</text>
 </g>
 <!-- node0x604000000d50&#45;&gt;node0x604000000e50 -->
-<g id="edge12" class="edge">
+<g id="edge13" class="edge">
 <title>node0x604000000d50&#45;&gt;node0x604000000e50</title>
 <path fill="none" stroke="#a9b665" d="M563.4,-144.05C553.35,-135.37 540.94,-124.64 529.91,-115.11"/>
 <polygon fill="#a9b665" stroke="#a9b665" points="532.43,-112.67 522.58,-108.78 527.86,-117.97 532.43,-112.67"/>
 </g>
 <!-- node0x6040000011d0 -->
-<g id="node14" class="node">
+<g id="node15" class="node">
 <title>node0x6040000011d0</title>
 <ellipse fill="#7daea3" stroke="black" cx="664.01" cy="-90" rx="35.18" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="664.01" y="-85.8" font-family="Times,serif" font-size="14.00">Батыр</text>
 </g>
 <!-- node0x604000000d50&#45;&gt;node0x6040000011d0 -->
-<g id="edge13" class="edge">
+<g id="edge14" class="edge">
 <title>node0x604000000d50&#45;&gt;node0x6040000011d0</title>
 <path fill="none" stroke="#ea6962" d="M602.62,-144.05C613.29,-134.83 626.62,-123.31 638.13,-113.36"/>
 <polygon fill="#ea6962" stroke="#ea6962" points="640.09,-116.3 645.36,-107.11 635.51,-111 640.09,-116.3"/>
 </g>
 <!-- node0x604000000f50 -->
-<g id="node15" class="node">
+<g id="node16" class="node">
 <title>node0x604000000f50</title>
 <ellipse fill="#7daea3" stroke="black" cx="443.01" cy="-18" rx="30.35" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="443.01" y="-13.8" font-family="Times,serif" font-size="14.00">Леха</text>
 </g>
 <!-- node0x604000000e50&#45;&gt;node0x604000000f50 -->
-<g id="edge14" class="edge">
+<g id="edge15" class="edge">
 <title>node0x604000000e50&#45;&gt;node0x604000000f50</title>
 <path fill="none" stroke="#a9b665" d="M487.73,-72.05C480.39,-63.35 471.31,-52.59 463.27,-43.03"/>
 <polygon fill="#a9b665" stroke="#a9b665" points="466.05,-40.9 456.93,-35.51 460.69,-45.42 466.05,-40.9"/>
 </g>
 <!-- node0x604000001090 -->
-<g id="node16" class="node">
+<g id="node17" class="node">
 <title>node0x604000001090</title>
 <ellipse fill="#7daea3" stroke="black" cx="561.01" cy="-18" rx="44.84" ry="18"/>
 <text xml:space="preserve" text-anchor="middle" x="561.01" y="-13.8" font-family="Times,serif" font-size="14.00">пылесос</text>
 </g>
 <!-- node0x604000000e50&#45;&gt;node0x604000001090 -->
-<g id="edge15" class="edge">
+<g id="edge16" class="edge">
 <title>node0x604000000e50&#45;&gt;node0x604000001090</title>
 <path fill="none" stroke="#ea6962" d="M516.29,-72.05C523.42,-63.59 532.19,-53.19 540.07,-43.84"/>
 <polygon fill="#ea6962" stroke="#ea6962" points="542.52,-46.37 546.29,-36.46 537.17,-41.85 542.52,-46.37"/>
