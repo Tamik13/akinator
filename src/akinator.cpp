@@ -9,16 +9,19 @@
 #include "../include/stack.h"
 #include "../include/bin_tree.h"
 
-error_code_e akinator_start     (bin_tree_s* const bin_tree, char** buffer);
-error_code_e akinator_guess     (bin_tree_s* const bin_tree);
-error_code_e akinator_vis_tree  (bin_tree_s* const bin_tree);
-error_code_e akinator_save      (bin_tree_s* const bin_tree);
-error_code_e akinator_read      (bin_tree_s* const bin_tree, char** buffer);
-error_code_e akinator_ask       (bin_tree_s* const bin_tree);
-error_code_e akinator_definition(bin_tree_s* const bin_tree);
-error_code_e akinator_compare   (bin_tree_s* const bin_tree);
-error_code_e akinator_give_trace(node_s**          node    , stack_s* stack, const char* const buffer);
-error_code_e akinator_end       (bin_tree_s* const bin_tree, char* buffer);
+error_code_e akinator_start          (bin_tree_s* const bin_tree, char** buffer);
+error_code_e akinator_guess          (bin_tree_s* const bin_tree);
+error_code_e akinator_vis_tree       (bin_tree_s* const bin_tree);
+error_code_e akinator_save           (bin_tree_s* const bin_tree);
+error_code_e akinator_read           (bin_tree_s* const bin_tree, char** buffer);
+error_code_e akinator_ask            (bin_tree_s* const bin_tree);
+error_code_e akinator_definition     (bin_tree_s* const bin_tree);
+error_code_e akinator_compare        (bin_tree_s* const bin_tree);
+error_code_e akinator_trace_to_buff  (char**            tmp_ptr,  stack_s* const stack,        node_s*** parent,        node_s*** node);
+error_code_e akinator_trace_while_equ(char**            tmp_ptr,  stack_s* const first_stack,  node_s*** first_parent,  node_s*** first_node,
+                                                                  stack_s* const second_stack, node_s*** second_parent, node_s*** second_node);
+error_code_e akinator_give_trace     (node_s**          node    , stack_s*       stack, const  char* const buffer);
+error_code_e akinator_end            (bin_tree_s* const bin_tree, char* buffer);
 
 void clean_buffer   ();
 void read_line      (char* buffer, ssize_t size);
@@ -328,27 +331,14 @@ error_code_e akinator_definition(bin_tree_s* const bin_tree) {
         return ALLOCATION_ERROR;
     }
 
-    while (stack.size > 0) {
-
-        parent = node;
-        SAFE_CALL( stack_pop(&stack, &node), free(text_to_say);)
-
-        if (parent != NULL) {
-
-            if ((*parent)->left == *node) {
-                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (*parent)->data);
-
-            } else {
-                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (*parent)->data);
-            }
-        }
-    }
+    akinator_trace_to_buff(&tmp_ptr, &stack, &parent, &node);
 
     print_and_say(text_to_say, text_to_say_size);
 
     free(text_to_say);
     return SUCCESS;
 }
+
 
 error_code_e akinator_compare(bin_tree_s* const bin_tree) {
     assert(bin_tree != NULL);
@@ -400,83 +390,88 @@ error_code_e akinator_compare(bin_tree_s* const bin_tree) {
 
     tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "Они похожи тем, что\n");
 
-    while (first_stack.size > 0 && second_stack.size > 0) {
-
-        first_parent  = first_node;
-        second_parent = second_node;
-        SAFE_CALL( stack_pop(&first_stack,  &first_node) , )
-        SAFE_CALL( stack_pop(&second_stack, &second_node), )
-
-
-        if (first_parent != NULL) {
-
-            if (strncmp((*first_node)->data, (*second_node)->data, ANSWER_SIZE)) {
-                break;
-            }
-
-            if ((*first_parent)->left == *first_node) {
-                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (*first_parent)->data);
-
-            } else {
-                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (*first_parent)->data);
-            }
-
-        }
-
-    }
+    akinator_trace_while_equ(&tmp_ptr, &first_stack,  &first_parent,  &first_node,
+                                       &second_stack, &second_parent, &second_node);
 
     tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "Но %s в отличие от %s\n", first_buffer, second_buffer);
 
-    while (first_stack.size > 0) {
+    akinator_trace_to_buff(&tmp_ptr, &first_stack, &first_parent, &first_node);
 
-        if (first_parent != NULL) {
+    tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "А %s в отличие от %s\n", second_buffer, first_buffer);
 
-            if ((*first_parent)->left == *first_node) {
-                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (*first_parent)->data);
-
-            } else {
-                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (*first_parent)->data);
-            }
-
-        }
-
-        first_parent = first_node;
-        SAFE_CALL( stack_pop(&first_stack,  &first_node),  )
-
-    }
-
-    if (first_parent != NULL) {
-
-        if ((*first_parent)->left == *first_node) {
-            tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (*first_parent)->data);
-
-        } else {
-            tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (*first_parent)->data);
-        }
-
-    }
-
-    while (second_stack.size > 0) {
-
-        if (second_parent != NULL) {
-
-            if ((*second_parent)->left == *second_node) {
-                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (*second_node)->data);
-
-            } else {
-                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (*second_node)->data);
-            }
-
-        }
-
-        second_parent = second_node;
-        SAFE_CALL( stack_pop(&second_stack, &second_node), )
-
-    }
+    akinator_trace_to_buff(&tmp_ptr, &second_stack, &second_parent, &second_node);
 
     print_and_say(text_to_say, text_to_say_size);
 
     free(text_to_say);
+    return SUCCESS;
+}
+
+
+error_code_e akinator_trace_to_buff(char** tmp_ptr, stack_s* const stack, node_s*** parent, node_s*** node) {
+    assert(stack   != NULL);
+    assert(tmp_ptr != NULL);
+
+    while (stack->size > 0) {
+
+        if (*parent != NULL) {
+
+            if ((**parent)->left == **node) {
+                *tmp_ptr += snprintf(*tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (**parent)->data);
+
+            } else {
+                *tmp_ptr += snprintf(*tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (**parent)->data);
+            }
+        }
+
+        *parent = *node;
+        SAFE_CALL( stack_pop(stack, node), )
+
+    }
+
+    if (*parent != NULL) {
+
+        if ((**parent)->left == **node) {
+            *tmp_ptr += snprintf(*tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (**parent)->data);
+
+        } else {
+            *tmp_ptr += snprintf(*tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (**parent)->data);
+        }
+    }
+
+    return SUCCESS;
+}
+
+
+error_code_e akinator_trace_while_equ(char** tmp_ptr, stack_s* const first_stack, node_s*** first_parent, node_s*** first_node, stack_s* const second_stack, node_s*** second_parent, node_s*** second_node) {
+    assert(first_stack    != NULL); assert(second_stack   != NULL);
+    assert(tmp_ptr        != NULL);
+
+    while (first_stack->size > 0 && second_stack->size > 0) {
+
+        *first_parent  = *first_node;
+        second_parent = second_node;
+        SAFE_CALL( stack_pop(first_stack,  first_node) , )
+        SAFE_CALL( stack_pop(second_stack, second_node), )
+
+
+        if (*first_parent != NULL) {
+
+            if (strncmp((**first_node)->data, (**second_node)->data, ANSWER_SIZE)) {
+                break;
+            }
+
+            if ((**first_parent)->left == **first_node) {
+                *tmp_ptr += snprintf(*tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (**first_parent)->data);
+
+            } else {
+                *tmp_ptr += snprintf(*tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (**first_parent)->data);
+            }
+
+        }
+
+    }
+
     return SUCCESS;
 }
 
