@@ -319,24 +319,34 @@ error_code_e akinator_definition(bin_tree_s* const bin_tree) {
     node_s** parent = NULL;
     node_s** node   = NULL;
 
+    size_t text_to_say_size = bin_tree->count_nodes * (MAX_LITERAL_SIZE + 1);
+    char*  text_to_say      = (char*)calloc(text_to_say_size, sizeof(char));
+    char*  tmp_ptr          = text_to_say;
+
+    if (text_to_say == NULL) {
+        LOG_ERROR("error during calloc text to say");
+        return ALLOCATION_ERROR;
+    }
 
     while (stack.size > 0) {
 
         parent = node;
-        SAFE_CALL( stack_pop(&stack, &node), )
+        SAFE_CALL( stack_pop(&stack, &node), free(text_to_say);)
 
         if (parent != NULL) {
 
             if ((*parent)->left == *node) {
-                print_and_say("%s", MAX_LITERAL_SIZE, (*parent)->data);
+                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (*parent)->data);
 
             } else {
-                print_and_say("не %s", MAX_LITERAL_SIZE, (*parent)->data);
+                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (*parent)->data);
             }
-
         }
     }
 
+    print_and_say(text_to_say, text_to_say_size);
+
+    free(text_to_say);
     return SUCCESS;
 }
 
@@ -379,7 +389,16 @@ error_code_e akinator_compare(bin_tree_s* const bin_tree) {
     node_s** first_parent  = NULL;
     node_s** second_parent = NULL;
 
-    print_and_say("Они похожи тем, что", MAX_LITERAL_SIZE);
+    size_t text_to_say_size = bin_tree->count_nodes * (MAX_LITERAL_SIZE * 2);
+    char*  text_to_say      = (char*)calloc(text_to_say_size, sizeof(char));
+    char*  tmp_ptr          = text_to_say;
+
+    if (text_to_say == NULL) {
+        LOG_ERROR("error during calloc text to say");
+        return ALLOCATION_ERROR;
+    }
+
+    tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "Они похожи тем, что\n");
 
     while (first_stack.size > 0 && second_stack.size > 0) {
 
@@ -391,32 +410,32 @@ error_code_e akinator_compare(bin_tree_s* const bin_tree) {
 
         if (first_parent != NULL) {
 
-            if (strncmp((*first_parent)->data, (*second_parent)->data, ANSWER_SIZE)) {
+            if (strncmp((*first_node)->data, (*second_node)->data, ANSWER_SIZE)) {
                 break;
             }
 
             if ((*first_parent)->left == *first_node) {
-                print_and_say("%s", MAX_LITERAL_SIZE, (*first_parent)->data);
+                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (*first_parent)->data);
 
             } else {
-                print_and_say("не %s", MAX_LITERAL_SIZE, (*first_parent)->data);
+                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (*first_parent)->data);
             }
 
         }
 
     }
 
-    print_and_say("Но %s в отличие от %s", MAX_LITERAL_SIZE, first_buffer, second_buffer);
+    tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "Но %s в отличие от %s\n", first_buffer, second_buffer);
 
     while (first_stack.size > 0) {
 
         if (first_parent != NULL) {
 
             if ((*first_parent)->left == *first_node) {
-                print_and_say("%s", MAX_LITERAL_SIZE, (*first_parent)->data);
+                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (*first_parent)->data);
 
             } else {
-                print_and_say("не %s", MAX_LITERAL_SIZE, (*first_parent)->data);
+                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (*first_parent)->data);
             }
 
         }
@@ -429,10 +448,10 @@ error_code_e akinator_compare(bin_tree_s* const bin_tree) {
     if (first_parent != NULL) {
 
         if ((*first_parent)->left == *first_node) {
-            print_and_say("%s", MAX_LITERAL_SIZE, (*first_parent)->data);
+            tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (*first_parent)->data);
 
         } else {
-            print_and_say("не %s", MAX_LITERAL_SIZE, (*first_parent)->data);
+            tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (*first_parent)->data);
         }
 
     }
@@ -442,10 +461,10 @@ error_code_e akinator_compare(bin_tree_s* const bin_tree) {
         if (second_parent != NULL) {
 
             if ((*second_parent)->left == *second_node) {
-                print_and_say("не %s", MAX_LITERAL_SIZE, (*second_parent)->data);
+                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "не %s,\n", (*second_node)->data);
 
             } else {
-                print_and_say("%s",    MAX_LITERAL_SIZE, (*second_parent)->data);
+                tmp_ptr += snprintf(tmp_ptr, MAX_LITERAL_SIZE, "%s,\n", (*second_node)->data);
             }
 
         }
@@ -455,17 +474,9 @@ error_code_e akinator_compare(bin_tree_s* const bin_tree) {
 
     }
 
-    if (second_parent != NULL) {
+    print_and_say(text_to_say, text_to_say_size);
 
-        if ((*second_parent)->left == *second_node) {
-            print_and_say("не %s", MAX_LITERAL_SIZE, (*second_parent)->data);
-
-        } else {
-            print_and_say("%s",    MAX_LITERAL_SIZE, (*second_parent)->data);
-        }
-
-    }
-
+    free(text_to_say);
     return SUCCESS;
 }
 

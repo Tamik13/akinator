@@ -303,7 +303,7 @@ error_code_e bin_tree_img(bin_tree_s* const bin_tree) {
         )
 
         SAFE_CALL( stack_pop(&stack, &node), stack_destroy(&stack));
-        fprintf(dot_file, "\tnode%p [style=filled; fillcolor=\"" AQUA_HX "\" label = \"" BNT_MDF "\"]\n", (void*)*node, (*node)->data);
+        fprintf(dot_file, "\tnode%p [style=filled; fillcolor=\"white\" label = \"" BNT_MDF "\"]\n", (void*)*node, (*node)->data);
 
         if ((*node)->left != NULL && (*node)->right != NULL) {
 
